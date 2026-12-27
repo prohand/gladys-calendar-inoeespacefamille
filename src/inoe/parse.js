@@ -9,6 +9,8 @@
 // whole refresh.
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from '../dateFormatter.js';
+
 /** "2026-10-27" out of "2026-10-27", "2026-10-27T00:00:00" or "27/10/2026". */
 export function parseDay(value) {
   if (typeof value !== 'string') {
@@ -25,7 +27,7 @@ export function parseDay(value) {
 /** The calendar day of `date` in `timezone`, as YYYY-MM-DD. */
 export function localDay(date, timezone) {
   // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', {
+  return dateFormatter('en-CA', {
     timeZone: timezone,
     year: 'numeric',
     month: '2-digit',
